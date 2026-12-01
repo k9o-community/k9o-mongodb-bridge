@@ -1,60 +1,58 @@
 # MongoDB Bridge usage guide
 
-For integrators and operators. Each task starts from a project and ends in a result you can check. The extension is a declaration of two data surfaces that a platform driver runs. It has no function, route or Console page to call. The [README](README.md) has the settings and limits, and the [API reference](api-reference.md) lists the surfaces and grants.
+For integrators and operators. Each task starts from a project and ends in a result you can check. The extension is a declaration of two data surfaces. It has no function, route or Console page to call. The [README](README.md) has the requirements, limits and troubleshooting, and the [API reference](api-reference.md) lists the surfaces and grants.
 
 ## Contents
 
-1. [Bind the bridge to MongoDB](#1-bind-the-bridge-to-mongodb)
-2. [Follow the data from end to end](#2-follow-the-data-from-end-to-end)
-3. [Change the connection, stop and clean up](#3-change-the-connection-stop-and-clean-up)
+1. [Install the bridge and check what it declares](#1-install-the-bridge-and-check-what-it-declares)
+2. [Know what it holds and where it can reach](#2-know-what-it-holds-and-where-it-can-reach)
+3. [Stop it and remove it](#3-stop-it-and-remove-it)
 
-## 1. Bind the bridge to MongoDB
+## 1. Install the bridge and check what it declares
 
-**Goal:** Let a project read from MongoDB into a dataset and write a dataset out to MongoDB.
+**Goal:** Give the project an MongoDB Bridge install and confirm the surfaces and grants it declares.
 
 **Before you start**
 
-- A MongoDB deployment the platform can reach. For change capture it is a replica set or a sharded cluster, not a standalone server.
-- Its connection details (`<connection-string>`), and permission to install an extension in the project.
+- A project, and permission to install an extension in it.
 
 **Steps**
 
 1. Install MongoDB Bridge (`mongodb-bridge`) from the catalogue.
-2. Give the connection in the binding when the bridge is installed. The binding carries the connection and the host. The extension holds no connection string and receives no secret.
-3. If your deployment restricts outbound traffic, allow the platform to reach the host and port in the binding.
+2. Open the install's permissions.
 
 **Check**
 
-- The install lists the grants `databridge` `read_analytics`, `databridge` `write_analytics` (both `*`) and `egress` `fetch` on `@binding`, and the two surfaces `analytics_read` and `analytics_write`.
+- The permissions list `databridge` `write_analytics` and `databridge` `read_analytics` with qualifier `*`, and `egress` `fetch` with qualifier `@binding`.
+- The install declares the surfaces `analytics_write` (source vendor `mongodb`) and `analytics_read` (sink vendor `mongodb`), both with target `install-bound`, and no Console page, runtime API or background logic.
 
 **When it goes wrong**
 
-- The platform cannot reach the host: check the host and port in the binding and your network rules.
-- Change capture does not start: confirm the deployment is a replica set or a sharded cluster. A standalone server does not run Change Streams.
+- The egress host is not the one you expect: the `egress` grant covers the host in the install's binding, so correct the binding.
 
-**Next:** [Follow the data from end to end](#2-follow-the-data-from-end-to-end).
+**Next:** [Know what it holds and where it can reach](#2-know-what-it-holds-and-where-it-can-reach).
 
-## 2. Follow the data from end to end
+## 2. Know what it holds and where it can reach
 
-**Goal:** Know what arrives, where it is held, and what leaves.
+**Goal:** Know what the extension keeps and which host it may reach.
 
-| Step | What happens |
+| Question | Answer |
 |---|---|
-| In | The platform driver reads from the MongoDB deployment in the binding into a dataset. |
-| Held | The extension stores nothing in your project. |
-| Out | The platform driver writes dataset documents to the MongoDB deployment in the binding, and to no other host. |
+| What does the extension hold? | Nothing. It has no table, no migration and no stored data. |
+| Which host may it reach? | The host in the install's binding, through the `egress` grant with qualifier `@binding`, and no other host. |
 
-**Check:** The `egress` grant has qualifier `@binding`, so the only host the bridge reaches is the one in the binding.
+**Check:** the grants in [task 1](#1-install-the-bridge-and-check-what-it-declares) show the host as `@binding`.
 
-**Next:** [Change the connection, stop and clean up](#3-change-the-connection-stop-and-clean-up).
+**Next:** [Stop it and remove it](#3-stop-it-and-remove-it).
 
-## 3. Change the connection, stop and clean up
+## 3. Stop it and remove it
 
-**Goal:** Replace the connection, or stop using the bridge.
+**Goal:** Remove the bridge from the project.
 
 **Steps**
 
-1. To change the connection, update the binding in the project. The extension has no setting to change.
-2. To stop, remove the extension from the project. The extension holds no data, so nothing of it remains in your project.
+1. Remove the install from the project.
 
-**Check:** The binding shows the new connection, or the extension no longer appears in the project.
+**Check**
+
+- The project no longer lists the install or its grants.

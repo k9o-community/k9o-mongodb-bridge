@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { manifest } from "../manifest.ts";
 
-// The listing states only what the surface-only bridge does: it reads from MongoDB into a dataset and writes a dataset out to MongoDB.
-const REMOVED_CLAIMS = ["Change Streams", "oplog", "BSON", "CDC", "write-back", "Maker-Checker", "conflict", "audit-ledger", "identity-aware", "bidirectional", "Pattern I", "Anchor", "Keystone", "RLS", "WASM", "schema", "sync"];
+// The listing states only what the surface-only bridge declares: MongoDB as an install-bound source and sink.
+const REMOVED_CLAIMS = ["reads from", "writes", "write out", "written out", "Change Streams", "oplog", "BSON", "CDC", "write-back", "Maker-Checker", "conflict", "audit-ledger", "identity-aware", "bidirectional", "Pattern I", "Anchor", "Keystone", "RLS", "WASM", "schema", "sync"];
 
 function listingText(): string {
   const m = manifest as unknown as { description: string; listing: Record<string, unknown> };

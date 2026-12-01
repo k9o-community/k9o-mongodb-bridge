@@ -6,7 +6,7 @@
  * (as for the SQL bridges), and unmapped BSON fields are dropped silently. The
  * mapper does not sample documents or infer a schema.
  *
- *   BSON Type                K9O Stack
+ *   BSON Type                Kilimanjaro Stack
  *   ---------                ---------
  *   double                   number (IEEE 754)
  *   int / int32              number
@@ -83,7 +83,7 @@ export function canonicalBsonType(rawType: string): BsonType {
 }
 
 /**
- * defaultStackType — map BSON type to default K9O Stack type.
+ * defaultStackType — map BSON type to default Kilimanjaro Stack type.
  */
 export function defaultStackType(bsonType: BsonType): StackType {
   switch (bsonType) {
@@ -143,7 +143,7 @@ export function validateMongoTableMapping(t: TableMapping): void {
 
 /**
  * mongoDocumentToStackDocument — convert raw BSON-like document (string-valued
- * after wire-format decode) to K9O Stack document per mapping.
+ * after wire-format decode) to Kilimanjaro Stack document per mapping.
  *
  * Note: actual BSON decode is gateway-driver-side; this fn assumes string
  * representation in the row map.

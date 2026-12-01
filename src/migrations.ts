@@ -1,11 +1,11 @@
 /**
- * mongodb-bridge — K9O-stack-side bridge-state migration helpers.
+ * mongodb-bridge — Kilimanjaro-stack-side bridge-state migration helpers.
  *
  * All bridges consume the canonical 5-table bridge-state schema from the
  * shared MigrationDdl module (src/shared/migration-ddl.ts). Each bridge re-exports the emission helpers
  * for operator-side migration tooling consumption.
  *
- * Operators run `getCanonicalBridgeStateDdlUp()` against the K9O Postgres
+ * Operators run `getCanonicalBridgeStateDdlUp()` against the Kilimanjaro Postgres
  * instance (where bridge state lives) once per Bridge install; reverse via
  * `getCanonicalBridgeStateDdlDown()` on uninstall.
  */
@@ -36,7 +36,7 @@ export {
 };
 
 /**
- * getCanonicalBridgeStateDdlUp — emit complete UP migration for K9O-stack-side
+ * getCanonicalBridgeStateDdlUp — emit complete UP migration for Kilimanjaro-stack-side
  * bridge-state tables (defaults to Postgres-compatible emitter).
  */
 export function getCanonicalBridgeStateDdlUp(emitter: DdlEmitter = new PostgresDdlEmitter()): string {
